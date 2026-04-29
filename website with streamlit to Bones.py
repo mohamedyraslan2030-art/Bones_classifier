@@ -11,12 +11,14 @@ st.set_page_config(page_title="Bone Fracture Detection", page_icon="🦴", layou
 @st.cache_resource
 def load_data():
     try:
-        # تحميل الموديلات (VGG16 و Custom CNN)
-        vgg = tf.keras.models.load_model("Bones_VGG16.keras", compile=False)
-        cnn = tf.keras.models.load_model("Bones_CNN.keras", compile=False)
+        # تحميل الموديلات باستخدام Keras مباشرة
+        import keras
+        vgg = keras.models.load_model("Bones_VGG16.keras", compile=False)
+        cnn = keras.models.load_model("Bones_CNN.keras", compile=False)
+
+        # الأسماء يدوياً بدل ملف الـ npy
+        labels = ['Fractured', 'Non-Fractured'] 
         
-        # تحميل التصنيفات
-        labels = np.load("labels.npy", allow_pickle=True)
         return vgg, cnn, labels
     except Exception as e:
         st.error(f"⚠️ Error loading project files: {e}")
